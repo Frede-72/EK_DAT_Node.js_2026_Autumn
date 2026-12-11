@@ -2,8 +2,6 @@ import express from 'express';
 
 const app = express();
 
-app.use(express.static("public"));
-
 import http from 'http';
 
 const server = http.createServer(app);
@@ -17,7 +15,14 @@ io.on("connection", (socket) => {
 
     socket.on("client-send-color", (data) => {
 
-        socket.emit("server-send-color", data)
+        // update ALL sockets
+        io.emit("server-send-color", data);
+
+        // update all OTHER sockets
+        // socket.broadcast.emit("server-send-color", data);
+
+        // updates ONLY socket itself
+        // socket.emit("server-send-color", data)
     });
 });
 
